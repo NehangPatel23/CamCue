@@ -17,7 +17,12 @@ struct CamCueApp: App {
         .environmentObject(state)
         .onAppear {
           EventTapHotkeyManager.shared.start(state: state)
+
+          DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
+            WindowManager.shared.showLastMode(state: state)
+          }
         }
     }
   }
 }
+

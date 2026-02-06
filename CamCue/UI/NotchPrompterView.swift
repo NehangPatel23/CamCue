@@ -30,9 +30,7 @@ struct NotchPrompterView: View {
 
           Spacer()
 
-          Button {
-            togglePlay()
-          } label: {
+          Button { togglePlay() } label: {
             HStack(spacing: 8) {
               Image(systemName: state.prompter.isRunning ? "pause.fill" : "play.fill")
                 .font(.system(size: 12, weight: .bold))
@@ -51,9 +49,7 @@ struct NotchPrompterView: View {
               .stroke(.white.opacity(0.12), lineWidth: 1)
           )
 
-          Button {
-            state.prompter.reset()
-          } label: {
+          Button { state.prompter.reset() } label: {
             Image(systemName: "arrow.counterclockwise")
               .font(.system(size: 12, weight: .bold))
               .padding(.horizontal, 10)
@@ -70,78 +66,85 @@ struct NotchPrompterView: View {
         }
 
         // Scrolling viewport (containerized + scroll wheel scrub)
-        PrompterViewport(
-          text: state.script.text.isEmpty ? "Paste your script in the main window…" : state.script.text,
-          fontSize: state.settings.fontSize,
-          lineSpacing: state.settings.lineSpacing,
-          followMode: state.settings.followMode,
-          guideYRatio: state.settings.guideYRatio,
-          position: Binding(
-            get: { state.prompter.position },
-            set: { state.prompter.setPosition($0) }
-          ),
-          setMaxPosition: { maxPos in
-            state.prompter.setMaxPosition(maxPos)
-          }
-        )
+          let empty = state.script.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+          let displayText = empty ? "Paste your script in the main window…" : state.script.text
+
+          PrompterViewport(
+            text: displayText,
+            isPlaceholder: empty,
+            fontSize: state.settings.fontSize,
+            lineSpacing: state.settings.lineSpacing,
+            followMode: state.settings.followMode,
+            guideYRatio: state.settings.guideYRatio,
+            position: Binding(
+              get: { state.prompter.position },
+              set: { state.prompter.setPosition($0) }
+            ),
+            setMaxPosition: { maxPos in
+              state.prompter.setMaxPosition(maxPos)
+            }
+          )
+
         .frame(height: 86)
 
-          // Bottom controls (3 clusters)
-          HStack(spacing: 0) {
+        // Bottom controls (3 clusters)
+        HStack(spacing: 16) {
 
-            // ───────────── Speed cluster ─────────────
-            HStack(spacing: 10) {
-                Text("Speed")
-                  .lineLimit(1)
-                  .fixedSize(horizontal: true, vertical: false)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.7))
+          // ───────────── Speed cluster ─────────────
+          HStack(spacing: 10) {
+            Text("Speed")
+              .font(.system(size: 12, weight: .semibold, design: .rounded))
+              .foregroundStyle(.white.opacity(0.7))
+              .lineLimit(1)
+              .fixedSize(horizontal: true, vertical: false)
 
-              Slider(value: $state.settings.speedPxPerSec, in: 1...200, step: 1)
-                .frame(width: 170)
-                .onChange(of: state.settings.speedPxPerSec) { _, newVal in
-                  state.prompter.updateSpeed(newVal)
-                }
+            Slider(value: $state.settings.speedPxPerSec, in: 1...200, step: 1)
+              .frame(width: 170)
+              .onChange(of: state.settings.speedPxPerSec) { _, newVal in
+                state.prompter.updateSpeed(newVal)
+              }
 
-              Text("\(Int(state.settings.speedPxPerSec))")
-                .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                .foregroundStyle(.white.opacity(0.85))
-                .frame(width: 36, alignment: .trailing)
-            }
-
-            Spacer(minLength: 18)
-
-            // ───────────── Font cluster ─────────────
-            HStack(spacing: 10) {
-              Text("Font")
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-                .font(.system(size: 12, weight: .bold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.7))
-
-              Slider(value: $state.settings.fontSize, in: 14...44, step: 1)
-                .frame(width: 150)
-
-              Text("\(Int(state.settings.fontSize))")
-                .font(.system(size: 12, weight: .semibold, design: .monospaced))
-                .foregroundStyle(.white.opacity(0.85))
-                .frame(width: 36, alignment: .trailing)
-            }
-
-            Spacer(minLength: 18)
-
-            // ───────────── Follow cluster ─────────────
-            Toggle(isOn: $state.settings.followMode) {
-              Text("Follow")
-                    .lineLimit(1)
-                    .fixedSize(horizontal: true, vertical: false)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.75))
-                .lineLimit(1)
-            }
-            .toggleStyle(GreenSwitchToggleStyle())
+            Text("\(Int(state.settings.speedPxPerSec))")
+              .font(.system(size: 12, weight: .semibold, design: .monospaced))
+              .foregroundStyle(.white.opacity(0.85))
+              .frame(width: 36, alignment: .trailing)
           }
+          .layoutPriority(2)
+        
+        Spacer(minLength: 8)
 
+          // ───────────── Font cluster ─────────────
+          HStack(spacing: 10) {
+            Text("Font")
+              .font(.system(size: 12, weight: .bold, design: .rounded))
+              .foregroundStyle(.white.opacity(0.7))
+              .lineLimit(1)
+              .fixedSize(horizontal: true, vertical: false)
+
+            Slider(value: $state.settings.fontSize, in: 14...44, step: 1)
+              .frame(width: 150)
+
+            Text("\(Int(state.settings.fontSize))")
+              .font(.system(size: 12, weight: .semibold, design: .monospaced))
+              .foregroundStyle(.white.opacity(0.85))
+              .frame(width: 36, alignment: .trailing)
+          }
+          .layoutPriority(2)
+
+          Spacer(minLength: 6)
+
+          // ───────────── Follow cluster ─────────────
+          Toggle(isOn: $state.settings.followMode) {
+            Text("Follow")
+              .font(.system(size: 12, weight: .semibold, design: .rounded))
+              .foregroundStyle(.white.opacity(0.75))
+              .lineLimit(1)
+              .fixedSize(horizontal: true, vertical: false)
+          }
+          .toggleStyle(GreenSwitchToggleStyle())
+          .frame(minWidth: 120)
+          .layoutPriority(3)
+        }
       }
       .padding(.horizontal, 16)
       .padding(.vertical, 12)
@@ -149,33 +152,6 @@ struct NotchPrompterView: View {
     .padding(10)
   }
 
-    
-    private struct GreenSwitchToggleStyle: ToggleStyle {
-      func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 10) {
-          configuration.label
-
-          ZStack {
-            Capsule()
-              .fill(configuration.isOn ? Color.green.opacity(0.85) : Color.white.opacity(0.18))
-              .frame(width: 42, height: 22)
-
-            Circle()
-              .fill(Color.white.opacity(0.92))
-              .frame(width: 18, height: 18)
-              .offset(x: configuration.isOn ? 10 : -10)
-              .animation(.easeOut(duration: 0.12), value: configuration.isOn)
-          }
-          .contentShape(Rectangle())
-          .onTapGesture { configuration.isOn.toggle() }
-          .accessibilityLabel("Follow")
-          .accessibilityValue(configuration.isOn ? "On" : "Off")
-        }
-      }
-    }
-
-
-    
   private func togglePlay() {
     if state.prompter.isRunning {
       state.prompter.stop()
@@ -183,11 +159,37 @@ struct NotchPrompterView: View {
       state.prompter.start(speedPxPerSec: state.settings.speedPxPerSec)
     }
   }
+
+  // Custom green switch (consistent in notch + floating)
+  private struct GreenSwitchToggleStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View {
+      HStack(spacing: 10) {
+        configuration.label
+
+        ZStack {
+          Capsule()
+            .fill(configuration.isOn ? Color.green.opacity(0.85) : Color.white.opacity(0.18))
+            .frame(width: 42, height: 22)
+
+          Circle()
+            .fill(Color.white.opacity(0.92))
+            .frame(width: 18, height: 18)
+            .offset(x: configuration.isOn ? 10 : -10)
+            .animation(.easeOut(duration: 0.12), value: configuration.isOn)
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { configuration.isOn.toggle() }
+        .accessibilityLabel("Follow")
+        .accessibilityValue(configuration.isOn ? "On" : "Off")
+      }
+    }
+  }
 }
 
 // MARK: - Containerized viewport that hard-clips prompter text + follow guide + scroll wheel scrubbing
 private struct PrompterViewport: View {
   let text: String
+  let isPlaceholder: Bool
   let fontSize: Double
   let lineSpacing: Double
   let followMode: Bool
@@ -206,7 +208,6 @@ private struct PrompterViewport: View {
       let guideY = CGFloat(guideYRatio) * viewportHeight
       let topPad: CGFloat = 10
 
-      // ✅ Use cached height when valid; otherwise compute a fallback so scrolling works immediately
       let cacheValid = cachedContentHeight > 0 && abs(innerWidth - cachedWidth) <= 1
       let contentHeight: CGFloat = cacheValid
         ? cachedContentHeight
@@ -245,7 +246,7 @@ private struct PrompterViewport: View {
         ZStack(alignment: .topLeading) {
           Text(text)
             .font(.system(size: fontSize, weight: .semibold, design: .rounded))
-            .foregroundStyle(.white)
+            .foregroundStyle(isPlaceholder ? .white.opacity(0.35) : .white)
             .lineSpacing(lineSpacing)
             .multilineTextAlignment(.leading)
             .lineLimit(nil)
@@ -256,7 +257,7 @@ private struct PrompterViewport: View {
             .padding(.top, topPad)
         }
         .transaction { $0.animation = nil }
-        .drawingGroup() // smoother motion
+        .drawingGroup()
         .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
         .clipped()
 
@@ -274,18 +275,18 @@ private struct PrompterViewport: View {
       }
       .overlay(
         ScrollWheelCatcher { deltaY in
+          guard !isPlaceholder else { return } // don’t scroll placeholder
+
           let scale: CGFloat = 1.2
           let next = position - (deltaY * scale)
-          let clamped = Swift.max(0, Swift.min(next, maxPos))
-          position = floor(clamped)
+          position = Swift.max(0, Swift.min(next, maxPos))
         }
         .contentShape(Rectangle())
       )
       .onAppear { setMaxPosition(maxPos) }
       .onChange(of: maxPos) { _, newVal in setMaxPosition(newVal) }
 
-      // ✅ Cache height only when inputs change (not every frame)
-      .task(id: cacheKey(width: innerWidth)) {
+      .task(id: cacheKey(width: innerWidth, text: text)) {
         guard innerWidth > 0 else { return }
         cachedWidth = innerWidth
         cachedContentHeight = TextMeasurer.height(
@@ -298,9 +299,7 @@ private struct PrompterViewport: View {
     }
   }
 
-  private func cacheKey(width: CGFloat) -> String {
-    // Width + text + typography changes trigger a recalculation
+  private func cacheKey(width: CGFloat, text: String) -> String {
     "\(Int(width))|\(text.hashValue)|\(Int(fontSize))|\(Int(lineSpacing))|\(followMode)"
   }
 }
-

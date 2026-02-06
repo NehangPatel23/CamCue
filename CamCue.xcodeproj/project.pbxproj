@@ -27,6 +27,7 @@
 		31DA64722F35C1FD00DBAF55 /* CamCue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CamCue.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		31DA64732F35C1FD00DBAF55 /* CamCueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CamCueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		31DA64742F35C1FD00DBAF55 /* CamCueUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CamCueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		31DA64A12F35D68300DBAF55 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +76,7 @@
 		31786B792F356EF500C9595F = {
 			isa = PBXGroup;
 			children = (
+				31DA64A12F35D68300DBAF55 /* README.md */,
 				31786B922F356EF700C9595F /* CamCueTests */,
 				31786B9C2F356EF700C9595F /* CamCueUITests */,
 				31786B842F356EF500C9595F /* CamCue */,
