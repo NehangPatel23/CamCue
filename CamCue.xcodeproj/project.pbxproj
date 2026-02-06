@@ -24,9 +24,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		31786B822F356EF500C9595F /* CamCue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CamCue.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		31786B8F2F356EF700C9595F /* CamCueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CamCueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		31786B992F356EF700C9595F /* CamCueUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CamCueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		31DA64722F35C1FD00DBAF55 /* CamCue.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CamCue.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		31DA64732F35C1FD00DBAF55 /* CamCueTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CamCueTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		31DA64742F35C1FD00DBAF55 /* CamCueUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CamCueUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,21 +75,13 @@
 		31786B792F356EF500C9595F = {
 			isa = PBXGroup;
 			children = (
-				31786B842F356EF500C9595F /* CamCue */,
 				31786B922F356EF700C9595F /* CamCueTests */,
 				31786B9C2F356EF700C9595F /* CamCueUITests */,
-				31786B832F356EF500C9595F /* Products */,
+				31786B842F356EF500C9595F /* CamCue */,
+				31DA64722F35C1FD00DBAF55 /* CamCue.app */,
+				31DA64732F35C1FD00DBAF55 /* CamCueTests.xctest */,
+				31DA64742F35C1FD00DBAF55 /* CamCueUITests.xctest */,
 			);
-			sourceTree = "<group>";
-		};
-		31786B832F356EF500C9595F /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				31786B822F356EF500C9595F /* CamCue.app */,
-				31786B8F2F356EF700C9595F /* CamCueTests.xctest */,
-				31786B992F356EF700C9595F /* CamCueUITests.xctest */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -114,7 +106,7 @@
 			packageProductDependencies = (
 			);
 			productName = CamCue;
-			productReference = 31786B822F356EF500C9595F /* CamCue.app */;
+			productReference = 31DA64722F35C1FD00DBAF55 /* CamCue.app */;
 			productType = "com.apple.product-type.application";
 		};
 		31786B8E2F356EF700C9595F /* CamCueTests */ = {
@@ -137,7 +129,7 @@
 			packageProductDependencies = (
 			);
 			productName = CamCueTests;
-			productReference = 31786B8F2F356EF700C9595F /* CamCueTests.xctest */;
+			productReference = 31DA64732F35C1FD00DBAF55 /* CamCueTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 		31786B982F356EF700C9595F /* CamCueUITests */ = {
@@ -160,7 +152,7 @@
 			packageProductDependencies = (
 			);
 			productName = CamCueUITests;
-			productReference = 31786B992F356EF700C9595F /* CamCueUITests.xctest */;
+			productReference = 31DA64742F35C1FD00DBAF55 /* CamCueUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -196,7 +188,7 @@
 			mainGroup = 31786B792F356EF500C9595F;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 31786B832F356EF500C9595F /* Products */;
+			productRefGroup = 31786B792F356EF500C9595F;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (

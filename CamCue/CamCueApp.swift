@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct CamCueApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
+  @StateObject private var state = AppState()
+
+  var body: some Scene {
+    WindowGroup {
+      ContentView()
+        .environmentObject(state)
+        .onAppear {
+          EventTapHotkeyManager.shared.start(state: state)
         }
     }
+  }
 }
